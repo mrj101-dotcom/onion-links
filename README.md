@@ -11,7 +11,7 @@ Illegal content is not hosted or linked intentionally.
 > **Improved version — based on [evenblad3/onion-links](https://github.com/evenblad3/onion-links) (MIT, Copyright (c) 2025 Chris Bradley).**
 > All 32 original entries are kept exactly as-is, with their original onion addresses unchanged.
 > 8 new entries were added in this improved version (see [New in this version](#new-in-this-version)). No addresses were invented, changed, or removed.
-> Prepared locally on 10 December 2026. **Avast update prepared locally — not yet uploaded to GitHub.**
+> Prepared locally on 10 December 2026. **Avast update uploaded to GitHub 10 Dec 2026.**
 
 ## ⚠️ Safety first — read before you click anything
 

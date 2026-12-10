@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Web Search Engines — Demo Guide for Security Teams</title>
+<style>
+:root{--ink:#1a2332;--muted:#5b6b7f;--accent:#0b6e4f;--accent2:#f2b705;--bg:#f6f8fa;--card:#fff;--line:#dfe6ee}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:#0f1e2e;color:#fff;padding:18px 20px} header .wrap,main,footer .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header a{color:#9fd8c0;text-decoration:none;margin-right:18px;font-weight:600} .brand{font-size:22px;font-weight:800} .brand span{color:var(--accent2)}
+.hero{background:#fff;border-bottom:1px solid var(--line);padding:34px 0 26px} h1{font-size:34px;line-height:1.2;margin:0 0 10px} .meta{color:var(--muted);font-size:14px} .lede{font-size:18px;color:#33475e}
+.banner{background:#fff3cd;border:1px solid #e6c65a;border-left:6px solid var(--accent2);padding:14px 16px;margin:22px 0;border-radius:8px}
+.banner strong{display:block;font-size:17px} main section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
+h2{font-size:24px;margin-top:0} h3{margin:8px 0 4px}
+.searchbox{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} input[type=search],select{padding:12px;border:1px solid #b9c6d4;border-radius:8px;font-size:16px;flex:1;min-width:220px}
+table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:15px} th{background:#eef3f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px} .card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card);position:relative}
+.num{position:absolute;top:12px;right:14px;background:#0f1e2e;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.onion{display:block;word-break:break-all;background:#eef3f7;padding:8px;border-radius:6px;font-size:12.5px;margin-top:10px;color:#0b4f7a;text-decoration:none} a.onion:hover{text-decoration:underline} .onion-row{display:flex;gap:8px;align-items:stretch;margin-top:10px} .onion-row .onion{flex:1;margin-top:0} .copy-btn{flex:none;padding:8px 12px;border:1px solid #0b6e4f;background:#0b6e4f;color:#fff;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap} .copy-btn:hover{background:#095c42} .copy-btn.copied{background:#0f1e2e;border-color:#0f1e2e} .tor-note{background:#e8f4ee;border:1px solid #0b6e4f;border-left:6px solid #0b6e4f;padding:12px 14px;margin:14px 0;border-radius:8px;font-size:15px} .noaddr{color:#8a5a00;background:#fff3cd;padding:8px;border-radius:6px;font-size:14px}
+.cat{color:var(--accent);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.06em;margin:0} dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px} dt{font-weight:700} dd{margin:0}
+.count{color:var(--muted);font-size:14px} .empty{display:none;color:#8a1f1f;font-weight:600} ul{padding-left:20px} footer{background:#0f1e2e;color:#cbd5e1;padding:22px 0;font-size:14px} footer a{color:#9fd8c0}
+@media(max-width:640px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Garland <span>Security Demo</span></div><nav><a href="#what">What is it?</a><a href="#compare">Compare</a><a href="#engines">The 12 engines</a><a href="#directory">Directory</a><a href="#safety">Safety</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap" style="padding:0">
+<p class="meta">Demo guide &middot; Inspired by the BreachSense guide &ldquo;12 Best Dark Web Search Engines for Security Teams&rdquo; &middot; Summarised in our own words &middot; No BreachSense text, images or branding copied</p>
+<h1>12 Best Dark Web Search Engines for Security Teams</h1>
+<p class="lede">A demo guide to finding hidden Tor services — and to the limits of manual searching. Use it to learn what these tools can and cannot do, not to browse the dark web.</p>
+<div class="banner"><strong>DEMO — local list only, does not search Tor</strong> The search box below only filters the lists on this page, in your browser. It makes no network requests, does not connect to Tor, and does not fetch or open any onion site.</div>
+<div class="tor-note"><strong>.onion links only open in Tor Browser</strong> — they will NOT open in Chrome/Safari/your normal browser. In Tor Browser, click the link, or copy and paste the address into Tor Browser's address bar.</div>
+</div></div>
+
+<section id="searchdemo">
+<h2>Try the demo search</h2>
+<p>Type a name, topic or category — for example <em>ahmia</em>, <em>news</em>, <em>privacy</em> or <em>api</em>. The 12 engines and the 40 verified onion services below are filtered locally, on this page only.</p>
+<div class="searchbox">
+<input type="search" id="q" placeholder="Search engines and services…" aria-label="Search engines and services">
+<select id="cat" aria-label="Filter services by category"><option value="">All service categories</option><option value="archive">Archive</option><option value="articles">Articles</option><option value="bible">Bible</option><option value="biohacking">Biohacking</option><option value="blog">Blog</option><option value="directories">Directories</option><option value="email">Email</option><option value="forums">Forums</option><option value="government">Government</option><option value="messaging">Messaging</option><option value="news">News</option><option value="privacy">Privacy</option><option value="search engines">Search Engines</option><option value="securedrop">SecureDrop</option></select>
+</div>
+<p class="count" id="count"></p>
+<p class="empty" id="empty">No matches in this demo list. Try a different word, or clear the search.</p>
+</section>
+
+<section id="what">
+<h2>What is a dark web search engine?</h2>
+<p>A dark web search engine indexes websites hosted on Tor, using <code>.onion</code> addresses. Ordinary search engines cannot reach them: their crawlers do not speak Tor, so hidden services stay invisible to Google and the like. A Tor search engine runs its own crawlers inside the Tor network and lets you search those public hidden services by keyword.</p>
+<p>That only covers part of the picture. These engines index public onion sites — forums, whistleblower platforms, privacy services and leaked databases that are openly posted. They do not reach private forums that need registration, invite-only markets, Telegram channels, or fresh credential dumps that go straight from infostealer malware to criminals. Manual searching is a starting point for research, not continuous coverage.</p>
+<h3>Browser vs search engine</h3>
+<p><strong>The browser is Tor.</strong> Tor Browser connects you to the Tor network and resolves <code>.onion</code> addresses. <strong>The search engine is a site you visit through that browser</strong> to find other onion sites. You need both, in that order — and you should only download Tor Browser from torproject.org.</p>
+<h3>Why security teams use them</h3>
+<ul><li><strong>Threat research:</strong> finding forums and discussions that mention a company, industry or attacker.</li><li><strong>Credential exposure:</strong> checking whether a domain or email address appears in a leaked set.</li><li><strong>Breach investigation:</strong> locating leaked files, dumps and claims of responsibility after an incident.</li><li><strong>Authorised testing:</strong> using leaked credentials found in research, with permission, to show real risk.</li></ul>
+</section>
+
+<section id="compare">
+<h2>Compare the 12 engines</h2>
+<p>Some engines filter aggressively; others index almost everything. That trade-off matters: filtered engines are safer for beginners, unfiltered engines give wider coverage but need an experienced researcher to handle the results.</p>
+<table><thead><tr><th>Search engine</th><th>Best for</th><th>Content filtered</th></tr></thead><tbody><tr><td><strong>Ahmia</strong></td><td>Safe research, beginners</td><td>Yes</td></tr>
+<tr><td><strong>Torch</strong></td><td>Maximum coverage</td><td>No</td></tr>
+<tr><td><strong>DuckDuckGo</strong></td><td>Privacy-focused general search</td><td>Yes</td></tr>
+<tr><td><strong>TorDex</strong></td><td>Large uncensored index</td><td>No</td></tr>
+<tr><td><strong>Not Evil</strong></td><td>Uncensored research</td><td>No</td></tr>
+<tr><td><strong>Tor66</strong></td><td>Category browsing</td><td>No</td></tr>
+<tr><td><strong>DarkSearch</strong></td><td>API integration, automation</td><td>No</td></tr>
+<tr><td><strong>OnionLand</strong></td><td>Multi-network research</td><td>Partial</td></tr>
+<tr><td><strong>Just Onion</strong></td><td>Directory browsing</td><td>Partial</td></tr>
+<tr><td><strong>Excavator</strong></td><td>JavaScript-free security</td><td>Yes</td></tr>
+<tr><td><strong>DeepSearch</strong></td><td>Deep indexing</td><td>No</td></tr>
+<tr><td><strong>The Hidden Wiki</strong></td><td>Directory browsing, starting point</td><td>Partial</td></tr></tbody></table>
+</section>
+
+<section id="engines">
+<h2>The 12 engines</h2>
+<p>Short summaries in our own words. Onion addresses are shown only where BreachSense published them for that engine; for Just Onion, Excavator, DeepSearch and The Hidden Wiki, no address is included in this demo — do not guess one.</p>
+<div class="grid" id="engineGrid"><article class="card engine-card" data-name="ahmia" data-best="safe research, beginners" data-filtered="yes">
+      <div class="num">1</div>
+      <h3>Ahmia</h3>
+      <p>Safety-first engine that screens out harmful and illegal material. Endorsed by the Tor Project since 2014, open source, and reachable on both the surface web and Tor. A sensible first stop for new researchers.</p>
+      <dl><dt>Best for</dt><dd>Safe research, beginners</dd><dt>Content filtered</dt><dd>Yes</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion" target="_blank" rel="noopener">juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion</a><button type="button" class="copy-btn" data-copy="http://juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="torch" data-best="maximum coverage" data-filtered="no">
+      <div class="num">2</div>
+      <h3>Torch</h3>
+      <p>One of the oldest Tor search engines, with a very large index built up over years. It does not filter results, so expect everything — useful and otherwise — and plenty of advertising.</p>
+      <dl><dt>Best for</dt><dd>Maximum coverage</dd><dt>Content filtered</dt><dd>No</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion" target="_blank" rel="noopener">xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion</a><button type="button" class="copy-btn" data-copy="http://xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="duckduckgo" data-best="privacy-focused general search" data-filtered="yes">
+      <div class="num">3</div>
+      <h3>DuckDuckGo</h3>
+      <p>The privacy search engine&#x27;s Tor service. No query logging or tracking, a familiar interface, and mainly surface-web results with some dark-web coverage. Good for cross-checking.</p>
+      <dl><dt>Best for</dt><dd>Privacy-focused general search</dd><dt>Content filtered</dt><dd>Yes</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion" target="_blank" rel="noopener">duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion</a><button type="button" class="copy-btn" data-copy="http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="tordex" data-best="large uncensored index" data-filtered="no">
+      <div class="num">4</div>
+      <h3>TorDex</h3>
+      <p>A large, unfiltered index sharing infrastructure with Torch, plus an image search option. Actively maintained, with a different interface from Torch for the same kind of deep coverage.</p>
+      <dl><dt>Best for</dt><dd>Large uncensored index</dd><dt>Content filtered</dt><dd>No</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://tordexpmg4xy32rfp4ovnz7zq5ujoejwq2u26uxxtkscgo5u3losmeid.onion" target="_blank" rel="noopener">tordexpmg4xy32rfp4ovnz7zq5ujoejwq2u26uxxtkscgo5u3losmeid.onion</a><button type="button" class="copy-btn" data-copy="http://tordexpmg4xy32rfp4ovnz7zq5ujoejwq2u26uxxtkscgo5u3losmeid.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="not evil" data-best="uncensored research" data-filtered="no">
+      <div class="num">5</div>
+      <h3>Not Evil</h3>
+      <p>Deliberately unfiltered — its operators say they do not censor results. That makes it useful for experienced researchers, and unsuitable for casual or compliance-sensitive use.</p>
+      <dl><dt>Best for</dt><dd>Uncensored research</dd><dt>Content filtered</dt><dd>No</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://notevil2ebbr5xjww6nryjta7bycbriyi2vh7an3wcuovlznvobykmad.onion" target="_blank" rel="noopener">notevil2ebbr5xjww6nryjta7bycbriyi2vh7an3wcuovlznvobykmad.onion</a><button type="button" class="copy-btn" data-copy="http://notevil2ebbr5xjww6nryjta7bycbriyi2vh7an3wcuovlznvobykmad.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="tor66" data-best="category browsing" data-filtered="no">
+      <div class="num">6</div>
+      <h3>Tor66</h3>
+      <p>Search plus a categorised directory, with crowdsourced links sorted by popularity. Handy if you prefer browsing by topic rather than typing keywords.</p>
+      <dl><dt>Best for</dt><dd>Category browsing</dd><dt>Content filtered</dt><dd>No</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://tor66sewebgixwhcqfnp5inzp5x5uohhdy3kvtnyfxc2e5mxiuh34iid.onion" target="_blank" rel="noopener">tor66sewebgixwhcqfnp5inzp5x5uohhdy3kvtnyfxc2e5mxiuh34iid.onion</a><button type="button" class="copy-btn" data-copy="http://tor66sewebgixwhcqfnp5inzp5x5uohhdy3kvtnyfxc2e5mxiuh34iid.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="darksearch" data-best="api integration, automation" data-filtered="no">
+      <div class="num">7</div>
+      <h3>DarkSearch</h3>
+      <p>Built for security teams that want to automate checks. It offers a free API and only shows sites it has confirmed are live, so it fits into scripts and monitoring workflows.</p>
+      <dl><dt>Best for</dt><dd>API integration, automation</dd><dt>Content filtered</dt><dd>No</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://darkzqtmbdeauwq5mzcmgeeuhet42fhfjj4p5wbak3ofx2yqgecoeqyd.onion" target="_blank" rel="noopener">darkzqtmbdeauwq5mzcmgeeuhet42fhfjj4p5wbak3ofx2yqgecoeqyd.onion</a><button type="button" class="copy-btn" data-copy="http://darkzqtmbdeauwq5mzcmgeeuhet42fhfjj4p5wbak3ofx2yqgecoeqyd.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="onionland" data-best="multi-network research" data-filtered="partial">
+      <div class="num">8</div>
+      <h3>OnionLand</h3>
+      <p>Searches Tor, I2P and the clearnet together, with a modern interface and autocomplete. Useful for comparing how a topic appears across different networks.</p>
+      <dl><dt>Best for</dt><dd>Multi-network research</dd><dt>Content filtered</dt><dd>Partial</dd></dl>
+      <div class="onion-row"><a class="onion" href="http://3bbad7fauom4d6sgppalyqddsqbf5u5p56b5k5uk2zxsy3d6ey2jobad.onion" target="_blank" rel="noopener">3bbad7fauom4d6sgppalyqddsqbf5u5p56b5k5uk2zxsy3d6ey2jobad.onion</a><button type="button" class="copy-btn" data-copy="http://3bbad7fauom4d6sgppalyqddsqbf5u5p56b5k5uk2zxsy3d6ey2jobad.onion">Copy</button></div>
+    </article>
+<article class="card engine-card" data-name="just onion" data-best="directory browsing" data-filtered="partial">
+      <div class="num">9</div>
+      <h3>Just Onion</h3>
+      <p>A curated directory rather than a crawler: vetted, working links sorted into categories such as forums, marketplaces and services. Cleaner than raw crawler results, but a directory, not a search index.</p>
+      <dl><dt>Best for</dt><dd>Directory browsing</dd><dt>Content filtered</dt><dd>Partial</dd></dl>
+      <p class="noaddr">Onion address not included in this demo.</p>
+    </article>
+<article class="card engine-card" data-name="excavator" data-best="javascript-free security" data-filtered="yes">
+      <div class="num">10</div>
+      <h3>Excavator</h3>
+      <p>Designed to run without JavaScript, with safe-search filtering on by default and no user tracking. Aimed at security-conscious researchers who want less exposure to malicious scripts.</p>
+      <dl><dt>Best for</dt><dd>JavaScript-free security</dd><dt>Content filtered</dt><dd>Yes</dd></dl>
+      <p class="noaddr">Onion address not included in this demo.</p>
+    </article>
+<article class="card engine-card" data-name="deepsearch" data-best="deep indexing" data-filtered="no">
+      <div class="num">11</div>
+      <h3>DeepSearch</h3>
+      <p>Crawls continuously and keeps one of the deeper indexes, with a plain interface and regular updates. A fallback when the main engines return nothing.</p>
+      <dl><dt>Best for</dt><dd>Deep indexing</dd><dt>Content filtered</dt><dd>No</dd></dl>
+      <p class="noaddr">Onion address not included in this demo.</p>
+    </article>
+<article class="card engine-card" data-name="the hidden wiki" data-best="directory browsing, starting point" data-filtered="partial">
+      <div class="num">12</div>
+      <h3>The Hidden Wiki</h3>
+      <p>Not a search engine — a long-running directory of onion links by category. Treat every link as potentially hostile: many mirrors are fakes, scams or phishing pages, and links go stale quickly. Verify everything before use.</p>
+      <dl><dt>Best for</dt><dd>Directory browsing, starting point</dd><dt>Content filtered</dt><dd>Partial</dd></dl>
+      <p class="noaddr">Onion address not included in this demo.</p>
+    </article>
+</div>
+</section>
+
+<section id="directory">
+<h2>Verified onion directory — 40 services</h2>
+<p>From the Garland onion-links list: 40 verified, legitimate Tor services, grouped by category. These are the services the demo search also filters. Addresses were verified against each organisation's own announcement — none were invented here, and none were live-tested over Tor for this demo.</p>
+<div class="grid" id="serviceGrid"><article class="card service-card" data-name="def con" data-cat="archive" data-desc="archives of conferences">
+      <h3>DEF CON</h3>
+      <p class="cat">Archive</p>
+      <p>Archives of conferences</p>
+      <div class="onion-row"><a class="onion" href="http://m6rqq6kocsyugo2laitup5nn32bwm3lh677chuodjfmggczoafzwfcad.onion" target="_blank" rel="noopener">m6rqq6kocsyugo2laitup5nn32bwm3lh677chuodjfmggczoafzwfcad.onion</a><button type="button" class="copy-btn" data-copy="http://m6rqq6kocsyugo2laitup5nn32bwm3lh677chuodjfmggczoafzwfcad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="infocon" data-cat="archive" data-desc="hacking and security conference archives">
+      <h3>InfoCon</h3>
+      <p class="cat">Archive</p>
+      <p>Hacking and Security Conference Archives</p>
+      <div class="onion-row"><a class="onion" href="http://w27irt6ldaydjoacyovepuzlethuoypazhhbot6tljuywy52emetn7qd.onion" target="_blank" rel="noopener">w27irt6ldaydjoacyovepuzlethuoypazhhbot6tljuywy52emetn7qd.onion</a><button type="button" class="copy-btn" data-copy="http://w27irt6ldaydjoacyovepuzlethuoypazhhbot6tljuywy52emetn7qd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="anarsec" data-cat="articles" data-desc="tech guides for anarchists">
+      <h3>AnarSec</h3>
+      <p class="cat">Articles</p>
+      <p>Tech Guides for Anarchists</p>
+      <div class="onion-row"><a class="onion" href="http://uwb25d43nnzerbozmtviwn7unn7ku226tpsjyhy5n4st5cf3d4mtflqd.onion" target="_blank" rel="noopener">uwb25d43nnzerbozmtviwn7unn7ku226tpsjyhy5n4st5cf3d4mtflqd.onion</a><button type="button" class="copy-btn" data-copy="http://uwb25d43nnzerbozmtviwn7unn7ku226tpsjyhy5n4st5cf3d4mtflqd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="dig deeper" data-cat="articles" data-desc="software, society, and privacy analysis blog">
+      <h3>Dig Deeper</h3>
+      <p class="cat">Articles</p>
+      <p>Software, society, and privacy analysis blog</p>
+      <div class="onion-row"><a class="onion" href="http://us63bgjkxwpyrpvsqom6kw3jcy2yujbplkhtzt64yykt42ne2ms7p4yd.onion" target="_blank" rel="noopener">us63bgjkxwpyrpvsqom6kw3jcy2yujbplkhtzt64yykt42ne2ms7p4yd.onion</a><button type="button" class="copy-btn" data-copy="http://us63bgjkxwpyrpvsqom6kw3jcy2yujbplkhtzt64yykt42ne2ms7p4yd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="freak spot" data-cat="articles" data-desc="better with free software">
+      <h3>Freak Spot</h3>
+      <p class="cat">Articles</p>
+      <p>Better with free software</p>
+      <div class="onion-row"><a class="onion" href="http://63xpbju6u6kzge3k5mobwivob2seui4ka26l2iboraw5lxz262brgjad.onion" target="_blank" rel="noopener">63xpbju6u6kzge3k5mobwivob2seui4ka26l2iboraw5lxz262brgjad.onion</a><button type="button" class="copy-btn" data-copy="http://63xpbju6u6kzge3k5mobwivob2seui4ka26l2iboraw5lxz262brgjad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="no trace project" data-cat="articles" data-desc="anti-surveillance tools and guides for activists">
+      <h3>No Trace Project</h3>
+      <p class="cat">Articles</p>
+      <p>Anti-surveillance tools and guides for activists</p>
+      <div class="onion-row"><a class="onion" href="http://i4pd4zpyhrojnyx5l3d2siauy4almteocqow4bp2lqxyocrfy6prycad.onion" target="_blank" rel="noopener">i4pd4zpyhrojnyx5l3d2siauy4almteocqow4bp2lqxyocrfy6prycad.onion</a><button type="button" class="copy-btn" data-copy="http://i4pd4zpyhrojnyx5l3d2siauy4almteocqow4bp2lqxyocrfy6prycad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="online spyware watchdog" data-cat="articles" data-desc="spyware classification and awareness resource">
+      <h3>Online Spyware Watchdog</h3>
+      <p class="cat">Articles</p>
+      <p>Spyware classification and awareness resource</p>
+      <div class="onion-row"><a class="onion" href="http://spywareitdaiuyfo2sqb5vsg7mek5cjabdr73luhnda57t2hyuzg7yyd.onion" target="_blank" rel="noopener">spywareitdaiuyfo2sqb5vsg7mek5cjabdr73luhnda57t2hyuzg7yyd.onion</a><button type="button" class="copy-btn" data-copy="http://spywareitdaiuyfo2sqb5vsg7mek5cjabdr73luhnda57t2hyuzg7yyd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="0ut3r space" data-cat="articles" data-desc="news, articles, tutorials about it">
+      <h3>0ut3r Space</h3>
+      <p class="cat">Articles</p>
+      <p>News, articles, tutorials about IT</p>
+      <div class="onion-row"><a class="onion" href="http://reycdxyc24gf7jrnwutzdn3smmweizedy7uojsa7ols6sflwu25ijoyd.onion" target="_blank" rel="noopener">reycdxyc24gf7jrnwutzdn3smmweizedy7uojsa7ols6sflwu25ijoyd.onion</a><button type="button" class="copy-btn" data-copy="http://reycdxyc24gf7jrnwutzdn3smmweizedy7uojsa7ols6sflwu25ijoyd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="patchysicp" data-cat="articles" data-desc="personal technology blog">
+      <h3>PatchySICP</h3>
+      <p class="cat">Articles</p>
+      <p>Personal technology blog</p>
+      <div class="onion-row"><a class="onion" href="http://sicp22p3jmr4yvlkqw3daf45uh6h7yyej3x5jxtolwjlygxf75xgiqad.onion" target="_blank" rel="noopener">sicp22p3jmr4yvlkqw3daf45uh6h7yyej3x5jxtolwjlygxf75xgiqad.onion</a><button type="button" class="copy-btn" data-copy="http://sicp22p3jmr4yvlkqw3daf45uh6h7yyej3x5jxtolwjlygxf75xgiqad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="shadow wiki" data-cat="articles" data-desc="privacy, security, and decentralization wiki">
+      <h3>Shadow Wiki</h3>
+      <p class="cat">Articles</p>
+      <p>Privacy, security, and decentralization wiki</p>
+      <div class="onion-row"><a class="onion" href="http://abrx6wcpzkfpwxb5eb2wsra2wnkrv2macdtkpnrepswodz5jxd4schyd.onion" target="_blank" rel="noopener">abrx6wcpzkfpwxb5eb2wsra2wnkrv2macdtkpnrepswodz5jxd4schyd.onion</a><button type="button" class="copy-btn" data-copy="http://abrx6wcpzkfpwxb5eb2wsra2wnkrv2macdtkpnrepswodz5jxd4schyd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="bible4u" data-cat="bible" data-desc="uncensored bible for darknet">
+      <h3>Bible4u</h3>
+      <p class="cat">Bible</p>
+      <p>Uncensored Bible for Darknet</p>
+      <div class="onion-row"><a class="onion" href="http://bible4u2lvhacg4b3to2e2veqpwmrc2c3tjf2wuuqiz332vlwmr4xbad.onion" target="_blank" rel="noopener">bible4u2lvhacg4b3to2e2veqpwmrc2c3tjf2wuuqiz332vlwmr4xbad.onion</a><button type="button" class="copy-btn" data-copy="http://bible4u2lvhacg4b3to2e2veqpwmrc2c3tjf2wuuqiz332vlwmr4xbad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="longevity world cup" data-cat="biohacking" data-desc="leaderboard and competition platform for longevity athletes">
+      <h3>Longevity World Cup</h3>
+      <p class="cat">Biohacking</p>
+      <p>Leaderboard and competition platform for longevity athletes</p>
+      <div class="onion-row"><a class="onion" href="http://lwc7tszawiykmkjoq4u2yxramezkwbdys2wxr2fmf6sdr6ug5t36ckqd.onion" target="_blank" rel="noopener">lwc7tszawiykmkjoq4u2yxramezkwbdys2wxr2fmf6sdr6ug5t36ckqd.onion</a><button type="button" class="copy-btn" data-copy="http://lwc7tszawiykmkjoq4u2yxramezkwbdys2wxr2fmf6sdr6ug5t36ckqd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="icum.to" data-cat="blog" data-desc="ashley&#x27;s personal blog">
+      <h3>icum.to</h3>
+      <p class="cat">Blog</p>
+      <p>Ashley&#x27;s personal blog</p>
+      <div class="onion-row"><a class="onion" href="http://ashley6njwcozxrs6hknlwr73dwmgmnbb4cz6ckdljuwoek7q27equqd.onion" target="_blank" rel="noopener">ashley6njwcozxrs6hknlwr73dwmgmnbb4cz6ckdljuwoek7q27equqd.onion</a><button type="button" class="copy-btn" data-copy="http://ashley6njwcozxrs6hknlwr73dwmgmnbb4cz6ckdljuwoek7q27equqd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="darknet lantern" data-cat="directories" data-desc="comprehensive darknet directory">
+      <h3>Darknet Lantern</h3>
+      <p class="cat">Directories</p>
+      <p>Comprehensive darknet directory</p>
+      <div class="onion-row"><a class="onion" href="http://hb6dzgsmzmu3dmiflhvhe5yreknxtjvvatodgsmunxqgdhyqcro7ztid.onion" target="_blank" rel="noopener">hb6dzgsmzmu3dmiflhvhe5yreknxtjvvatodgsmunxqgdhyqcro7ztid.onion</a><button type="button" class="copy-btn" data-copy="http://hb6dzgsmzmu3dmiflhvhe5yreknxtjvvatodgsmunxqgdhyqcro7ztid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="proton mail" data-cat="email" data-desc="encrypted email, reachable where proton&#x27;s regular site is blocked or watched">
+      <h3>Proton Mail</h3>
+      <p class="cat">Email</p>
+      <p>Encrypted email, reachable where Proton&#x27;s regular site is blocked or watched</p>
+      <div class="onion-row"><a class="onion" href="http://protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion" target="_blank" rel="noopener">protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion</a><button type="button" class="copy-btn" data-copy="http://protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="riseup" data-cat="email" data-desc="privacy-focused email, lists and services for activists — invite-only / application; mail is at 5gdvpfoh6kb2iqbizb37lzk2ddzrwa47m6rpdueg2m656fovmbhoptqd.onion">
+      <h3>Riseup</h3>
+      <p class="cat">Email</p>
+      <p>Privacy-focused email, lists and services for activists — invite-only / application; mail is at 5gdvpfoh6kb2iqbizb37lzk2ddzrwa47m6rpdueg2m656fovmbhoptqd.onion</p>
+      <div class="onion-row"><a class="onion" href="http://vww6ybal4bd7szmgncyruucpgfkqahzddi37ktceo3ah7ngmcopnpyyd.onion" target="_blank" rel="noopener">vww6ybal4bd7szmgncyruucpgfkqahzddi37ktceo3ah7ngmcopnpyyd.onion</a><button type="button" class="copy-btn" data-copy="http://vww6ybal4bd7szmgncyruucpgfkqahzddi37ktceo3ah7ngmcopnpyyd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="cryptbb" data-cat="forums" data-desc="secure anonymous discussion forum">
+      <h3>CryptBB</h3>
+      <p class="cat">Forums</p>
+      <p>Secure anonymous discussion forum</p>
+      <div class="onion-row"><a class="onion" href="http://cryptbbtg65gibadeeo2awe3j7s6evg7eklserehqr4w4e2bis5tebid.onion" target="_blank" rel="noopener">cryptbbtg65gibadeeo2awe3j7s6evg7eklserehqr4w4e2bis5tebid.onion</a><button type="button" class="copy-btn" data-copy="http://cryptbbtg65gibadeeo2awe3j7s6evg7eklserehqr4w4e2bis5tebid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="def con" data-cat="forums" data-desc="hacker and security research community">
+      <h3>DEF CON</h3>
+      <p class="cat">Forums</p>
+      <p>Hacker and security research community</p>
+      <div class="onion-row"><a class="onion" href="http://ezdhgsy2aw7zg54z6dqsutrduhl22moami5zv2zt6urr6vub7gs6wfad.onion" target="_blank" rel="noopener">ezdhgsy2aw7zg54z6dqsutrduhl22moami5zv2zt6urr6vub7gs6wfad.onion</a><button type="button" class="copy-btn" data-copy="http://ezdhgsy2aw7zg54z6dqsutrduhl22moami5zv2zt6urr6vub7gs6wfad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="galaxy4" data-cat="forums" data-desc="darkweb community forums">
+      <h3>Galaxy4</h3>
+      <p class="cat">Forums</p>
+      <p>Darkweb community forums</p>
+      <div class="onion-row"><a class="onion" href="http://galaxy4ogmifzf2wwdkbedqeps7pzxa53bkluyszq6sqng4u5g5nixid.onion" target="_blank" rel="noopener">galaxy4ogmifzf2wwdkbedqeps7pzxa53bkluyszq6sqng4u5g5nixid.onion</a><button type="button" class="copy-btn" data-copy="http://galaxy4ogmifzf2wwdkbedqeps7pzxa53bkluyszq6sqng4u5g5nixid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="hack liberty" data-cat="forums" data-desc="anti-tyranny encryption advocacy forum">
+      <h3>Hack Liberty</h3>
+      <p class="cat">Forums</p>
+      <p>Anti-tyranny encryption advocacy forum</p>
+      <div class="onion-row"><a class="onion" href="http://yw7nc56v4nsudvwewhmhhwltxpncedfuc43qbubj4nmwhdhwtiu4o6yd.onion" target="_blank" rel="noopener">yw7nc56v4nsudvwewhmhhwltxpncedfuc43qbubj4nmwhdhwtiu4o6yd.onion</a><button type="button" class="copy-btn" data-copy="http://yw7nc56v4nsudvwewhmhhwltxpncedfuc43qbubj4nmwhdhwtiu4o6yd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="redlib" data-cat="forums" data-desc="private reddit front-end">
+      <h3>RedLib</h3>
+      <p class="cat">Forums</p>
+      <p>Private Reddit front-end</p>
+      <div class="onion-row"><a class="onion" href="http://spjmllawtheisznfs7uryhxumin26ssv2draj7oope3ok3wuhy43eoyd.onion" target="_blank" rel="noopener">spjmllawtheisznfs7uryhxumin26ssv2draj7oope3ok3wuhy43eoyd.onion</a><button type="button" class="copy-btn" data-copy="http://spjmllawtheisznfs7uryhxumin26ssv2draj7oope3ok3wuhy43eoyd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="the cia" data-cat="government" data-desc="the cia&#x27;s own onion mirror of cia.gov — world factbook, reporting information, job applications">
+      <h3>The CIA</h3>
+      <p class="cat">Government</p>
+      <p>The CIA&#x27;s own onion mirror of cia.gov — World Factbook, reporting information, job applications</p>
+      <div class="onion-row"><a class="onion" href="http://ciadotgov4sjwlzihbbgxnqg3xiyrg7so2r2o3lt5wz5ypk4sxyjstad.onion" target="_blank" rel="noopener">ciadotgov4sjwlzihbbgxnqg3xiyrg7so2r2o3lt5wz5ypk4sxyjstad.onion</a><button type="button" class="copy-btn" data-copy="http://ciadotgov4sjwlzihbbgxnqg3xiyrg7so2r2o3lt5wz5ypk4sxyjstad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="black hat chat" data-cat="messaging" data-desc="anonymous chat">
+      <h3>Black Hat Chat</h3>
+      <p class="cat">Messaging</p>
+      <p>Anonymous chat</p>
+      <div class="onion-row"><a class="onion" href="http://blkhatjxlrvc5aevqzz5t6kxldayog6jlx5h7glnu44euzongl4fh5ad.onion" target="_blank" rel="noopener">blkhatjxlrvc5aevqzz5t6kxldayog6jlx5h7glnu44euzongl4fh5ad.onion</a><button type="button" class="copy-btn" data-copy="http://blkhatjxlrvc5aevqzz5t6kxldayog6jlx5h7glnu44euzongl4fh5ad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="bbc news" data-cat="news" data-desc="international news site, including world service language editions — the bbc&#x27;s tor mirror, announced 23 oct 2019">
+      <h3>BBC News</h3>
+      <p class="cat">News</p>
+      <p>International news site, including World Service language editions — the BBC&#x27;s Tor mirror, announced 23 Oct 2019</p>
+      <div class="onion-row"><a class="onion" href="http://www.bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion" target="_blank" rel="noopener">www.bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion</a><button type="button" class="copy-btn" data-copy="http://www.bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="propublica" data-cat="news" data-desc="us investigative newsroom, including its interactive databases">
+      <h3>ProPublica</h3>
+      <p class="cat">News</p>
+      <p>US investigative newsroom, including its interactive databases</p>
+      <div class="onion-row"><a class="onion" href="http://p53lf57qovyuvwsc6xnrppyply3vtqm7l6pcobkmyqsiofyeznfu5uqd.onion" target="_blank" rel="noopener">p53lf57qovyuvwsc6xnrppyply3vtqm7l6pcobkmyqsiofyeznfu5uqd.onion</a><button type="button" class="copy-btn" data-copy="http://p53lf57qovyuvwsc6xnrppyply3vtqm7l6pcobkmyqsiofyeznfu5uqd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="owledge" data-cat="privacy" data-desc="comprehensive tor network guide">
+      <h3>owledge</h3>
+      <p class="cat">Privacy</p>
+      <p>Comprehensive Tor network guide</p>
+      <div class="onion-row"><a class="onion" href="http://owlzyj4to3l5daq6edgsgp5z4lh4tzlnms4z6jv6xdtkily77j4b3byd.onion" target="_blank" rel="noopener">owlzyj4to3l5daq6edgsgp5z4lh4tzlnms4z6jv6xdtkily77j4b3byd.onion</a><button type="button" class="copy-btn" data-copy="http://owlzyj4to3l5daq6edgsgp5z4lh4tzlnms4z6jv6xdtkily77j4b3byd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="privacydev" data-cat="privacy" data-desc="personal privacy technology blog">
+      <h3>PrivacyDev</h3>
+      <p class="cat">Privacy</p>
+      <p>Personal privacy technology blog</p>
+      <div class="onion-row"><a class="onion" href="http://g4c3eya4clenolymqbpgwz3q3tawoxw56yhzk4vugqrl6dtu3ejvhjid.onion" target="_blank" rel="noopener">g4c3eya4clenolymqbpgwz3q3tawoxw56yhzk4vugqrl6dtu3ejvhjid.onion</a><button type="button" class="copy-btn" data-copy="http://g4c3eya4clenolymqbpgwz3q3tawoxw56yhzk4vugqrl6dtu3ejvhjid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="privacy guides" data-cat="privacy" data-desc="non-profit digital privacy advocacy">
+      <h3>Privacy Guides</h3>
+      <p class="cat">Privacy</p>
+      <p>Non-profit digital privacy advocacy</p>
+      <div class="onion-row"><a class="onion" href="http://xoe4vn5uwdztif6goazfbmogh6wh5jc4up35bqdflu6bkdc5cas5vjqd.onion" target="_blank" rel="noopener">xoe4vn5uwdztif6goazfbmogh6wh5jc4up35bqdflu6bkdc5cas5vjqd.onion</a><button type="button" class="copy-btn" data-copy="http://xoe4vn5uwdztif6goazfbmogh6wh5jc4up35bqdflu6bkdc5cas5vjqd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="qubes os" data-cat="privacy" data-desc="a reasonably secure operating system">
+      <h3>Qubes OS</h3>
+      <p class="cat">Privacy</p>
+      <p>A reasonably secure operating system</p>
+      <div class="onion-row"><a class="onion" href="http://www.qubesosfasa4zl44o4tws22di6kepyzfeqv3tg4e3ztknltfxqrymdad.onion" target="_blank" rel="noopener">www.qubesosfasa4zl44o4tws22di6kepyzfeqv3tg4e3ztknltfxqrymdad.onion</a><button type="button" class="copy-btn" data-copy="http://www.qubesosfasa4zl44o4tws22di6kepyzfeqv3tg4e3ztknltfxqrymdad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="the opsec bible" data-cat="privacy" data-desc="operational security guide">
+      <h3>The OPSEC Bible</h3>
+      <p class="cat">Privacy</p>
+      <p>Operational security guide</p>
+      <div class="onion-row"><a class="onion" href="http://opbible7nans45sg33cbyeiwqmlp5fu7lklu6jd6f3mivrjeqadco5yd.onion" target="_blank" rel="noopener">opbible7nans45sg33cbyeiwqmlp5fu7lklu6jd6f3mivrjeqadco5yd.onion</a><button type="button" class="copy-btn" data-copy="http://opbible7nans45sg33cbyeiwqmlp5fu7lklu6jd6f3mivrjeqadco5yd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="securedrop" data-cat="privacy" data-desc="an open source whistleblower submission system">
+      <h3>SecureDrop</h3>
+      <p class="cat">Privacy</p>
+      <p>An open source whistleblower submission system</p>
+      <div class="onion-row"><a class="onion" href="http://he5dybnt7sr6cm32xt77pazmtm65flqy6irivtflruqfc5ep7eiodiad.onion" target="_blank" rel="noopener">he5dybnt7sr6cm32xt77pazmtm65flqy6irivtflruqfc5ep7eiodiad.onion</a><button type="button" class="copy-btn" data-copy="http://he5dybnt7sr6cm32xt77pazmtm65flqy6irivtflruqfc5ep7eiodiad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="tor project" data-cat="privacy" data-desc="the tor project&#x27;s own website, downloads, and documentation">
+      <h3>Tor Project</h3>
+      <p class="cat">Privacy</p>
+      <p>The Tor Project&#x27;s own website, downloads, and documentation</p>
+      <div class="onion-row"><a class="onion" href="http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion" target="_blank" rel="noopener">2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion</a><button type="button" class="copy-btn" data-copy="http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="tor metrics" data-cat="privacy" data-desc="tor project&#x27;s public statistics on the tor network — users, relays, performance">
+      <h3>Tor Metrics</h3>
+      <p class="cat">Privacy</p>
+      <p>Tor Project&#x27;s public statistics on the Tor network — users, relays, performance</p>
+      <div class="onion-row"><a class="onion" href="http://hctxrvjzfpvmzh2jllqhgvvkoepxb4kfzdjm6h7egcwlumggtktiftid.onion" target="_blank" rel="noopener">hctxrvjzfpvmzh2jllqhgvvkoepxb4kfzdjm6h7egcwlumggtktiftid.onion</a><button type="button" class="copy-btn" data-copy="http://hctxrvjzfpvmzh2jllqhgvvkoepxb4kfzdjm6h7egcwlumggtktiftid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="4get" data-cat="search engines" data-desc="privacy-focused metasearch engine">
+      <h3>4get</h3>
+      <p class="cat">Search Engines</p>
+      <p>Privacy-focused metasearch engine</p>
+      <div class="onion-row"><a class="onion" href="http://4getwebfrq5zr4sxugk6htxvawqehxtdgjrbcn2oslllcol2vepa23yd.onion" target="_blank" rel="noopener">4getwebfrq5zr4sxugk6htxvawqehxtdgjrbcn2oslllcol2vepa23yd.onion</a><button type="button" class="copy-btn" data-copy="http://4getwebfrq5zr4sxugk6htxvawqehxtdgjrbcn2oslllcol2vepa23yd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="ahmia" data-cat="search engines" data-desc="tor hidden services search engine">
+      <h3>Ahmia</h3>
+      <p class="cat">Search Engines</p>
+      <p>Tor hidden services search engine</p>
+      <div class="onion-row"><a class="onion" href="http://juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion" target="_blank" rel="noopener">juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion</a><button type="button" class="copy-btn" data-copy="http://juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="duckduckgo" data-cat="search engines" data-desc="privacy-focused search engine">
+      <h3>DuckDuckGo</h3>
+      <p class="cat">Search Engines</p>
+      <p>Privacy-focused search engine</p>
+      <div class="onion-row"><a class="onion" href="http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion" target="_blank" rel="noopener">duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion</a><button type="button" class="copy-btn" data-copy="http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="onion search engine" data-cat="search engines" data-desc="search the tor network &amp; dark web">
+      <h3>Onion Search Engine</h3>
+      <p class="cat">Search Engines</p>
+      <p>Search the Tor network &amp; dark web</p>
+      <div class="onion-row"><a class="onion" href="http://37djtvjcpiprohcrlyvlhfil45kdlfizsyvilqskgvdrafn5mocz4cid.onion" target="_blank" rel="noopener">37djtvjcpiprohcrlyvlhfil45kdlfizsyvilqskgvdrafn5mocz4cid.onion</a><button type="button" class="copy-btn" data-copy="http://37djtvjcpiprohcrlyvlhfil45kdlfizsyvilqskgvdrafn5mocz4cid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="searchxng" data-cat="search engines" data-desc="privacy metasearch aggregator">
+      <h3>SearchXNG</h3>
+      <p class="cat">Search Engines</p>
+      <p>Privacy metasearch aggregator</p>
+      <div class="onion-row"><a class="onion" href="http://searx3aolosaf3urwnhpynlhuokqsgz47si4pzz5hvb7uuzyjncl2tid.onion" target="_blank" rel="noopener">searx3aolosaf3urwnhpynlhuokqsgz47si4pzz5hvb7uuzyjncl2tid.onion</a><button type="button" class="copy-btn" data-copy="http://searx3aolosaf3urwnhpynlhuokqsgz47si4pzz5hvb7uuzyjncl2tid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="wannator" data-cat="search engines" data-desc="privacy-focused search engine">
+      <h3>WannaTOR</h3>
+      <p class="cat">Search Engines</p>
+      <p>Privacy-focused search engine</p>
+      <div class="onion-row"><a class="onion" href="http://wannaacuvurzcpkdzvj2pazulvbijfwxi44zibsmlwd3iq6lzz2euwid.onion" target="_blank" rel="noopener">wannaacuvurzcpkdzvj2pazulvbijfwxi44zibsmlwd3iq6lzz2euwid.onion</a><button type="button" class="copy-btn" data-copy="http://wannaacuvurzcpkdzvj2pazulvbijfwxi44zibsmlwd3iq6lzz2euwid.onion">Copy</button></div>
+    </article>
+<article class="card service-card" data-name="the new york times — securedrop" data-cat="securedrop" data-desc="send tips / documents to new york times reporters, anonymously. short name: `nytimes.securedrop.tor.onion`">
+      <h3>The New York Times — SecureDrop</h3>
+      <p class="cat">SecureDrop</p>
+      <p>Send tips / documents to New York Times reporters, anonymously. Short name: `nytimes.securedrop.tor.onion`</p>
+      <div class="onion-row"><a class="onion" href="http://ej3kv4ebuugcmuwxctx5ic7zxh73rnxt42soi3tdneu2c2em55thufqd.onion" target="_blank" rel="noopener">ej3kv4ebuugcmuwxctx5ic7zxh73rnxt42soi3tdneu2c2em55thufqd.onion</a><button type="button" class="copy-btn" data-copy="http://ej3kv4ebuugcmuwxctx5ic7zxh73rnxt42soi3tdneu2c2em55thufqd.onion">Copy</button></div>
+    </article>
+</div>
+</section>
+
+<section id="safety">
+<h2>Stay safe — read this first</h2>
+<ul>
+<li><strong>Tor Browser only from torproject.org.</strong> Third-party &ldquo;dark web browsers&rdquo; in app stores are often scams or malware. Keep Tor Browser updated.</li>
+<li><strong>Verify every address</strong> against the organisation's own website before you use it. Compare the full 56-character address, start and end. Bookmark verified addresses; do not re-search each time.</li>
+<li><strong>Do not download or run untrusted files</strong>, do not enable JavaScript unless you understand the risk, and do not install extra browser extensions.</li>
+<li><strong>Do not use your real identity.</strong> No real name, personal email, or passwords you use elsewhere. Assume anything you type could be captured.</li>
+<li><strong>Do not pay, and do not send money, crypto or personal documents</strong> to a site from a list.</li>
+<li><strong>If your data may have been stolen, do not go looking for it on a leak site.</strong> Contact the organisation involved. In Australia, contact <strong>IDCARE</strong> and the <strong>Australian Cyber Security Centre</strong> — and do not pay a ransom.</li>
+<li><strong>Visiting a site is not the same as doing something illegal there.</strong> Buying stolen data or illegal goods, and downloading copyrighted material, is illegal — on Tor just as anywhere else.</li>
+</ul>
+<h3>What manual searching cannot do</h3>
+<p>Search engines only index public onion sites, at one point in time. They miss private forums, real-time credential leaks, Telegram and Discord, and they cannot feed results into a SIEM or trigger password resets automatically. That is why teams that need continuous coverage use automated monitoring as well as manual research.</p>
+</section>
+
+<section>
+<h2>Bottom line</h2>
+<p>Ahmia is the safest starting point for new researchers. Torch gives the widest coverage. DuckDuckGo's onion service is the familiar, privacy-first option. None of them, on their own, gives complete dark-web coverage — and this demo page gives none at all: it is a local list, for learning, not a search engine.</p>
+<p class="meta">Demo only. Not affiliated with BreachSense, the Tor Project, or any engine or service listed. No external requests are made by this page.</p>
+</section>
+</main>
+<footer><div class="wrap">Garland Security Demo &middot; Dark web search engines — demo guide &middot; Local list only, does not search Tor.</div></footer>
+<script>
+var ENGINES = [{"n": 1, "name": "Ahmia", "best": "Safe research, beginners", "filtered": "Yes", "onion": "juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion", "desc": "Safety-first engine that screens out harmful and illegal material. Endorsed by the Tor Project since 2014, open source, and reachable on both the surface web and Tor. A sensible first stop for new researchers."}, {"n": 2, "name": "Torch", "best": "Maximum coverage", "filtered": "No", "onion": "xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion", "desc": "One of the oldest Tor search engines, with a very large index built up over years. It does not filter results, so expect everything \u2014 useful and otherwise \u2014 and plenty of advertising."}, {"n": 3, "name": "DuckDuckGo", "best": "Privacy-focused general search", "filtered": "Yes", "onion": "duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion", "desc": "The privacy search engine's Tor service. No query logging or tracking, a familiar interface, and mainly surface-web results with some dark-web coverage. Good for cross-checking."}, {"n": 4, "name": "TorDex", "best": "Large uncensored index", "filtered": "No", "onion": "tordexpmg4xy32rfp4ovnz7zq5ujoejwq2u26uxxtkscgo5u3losmeid.onion", "desc": "A large, unfiltered index sharing infrastructure with Torch, plus an image search option. Actively maintained, with a different interface from Torch for the same kind of deep coverage."}, {"n": 5, "name": "Not Evil", "best": "Uncensored research", "filtered": "No", "onion": "notevil2ebbr5xjww6nryjta7bycbriyi2vh7an3wcuovlznvobykmad.onion", "desc": "Deliberately unfiltered \u2014 its operators say they do not censor results. That makes it useful for experienced researchers, and unsuitable for casual or compliance-sensitive use."}, {"n": 6, "name": "Tor66", "best": "Category browsing", "filtered": "No", "onion": "tor66sewebgixwhcqfnp5inzp5x5uohhdy3kvtnyfxc2e5mxiuh34iid.onion", "desc": "Search plus a categorised directory, with crowdsourced links sorted by popularity. Handy if you prefer browsing by topic rather than typing keywords."}, {"n": 7, "name": "DarkSearch", "best": "API integration, automation", "filtered": "No", "onion": "darkzqtmbdeauwq5mzcmgeeuhet42fhfjj4p5wbak3ofx2yqgecoeqyd.onion", "desc": "Built for security teams that want to automate checks. It offers a free API and only shows sites it has confirmed are live, so it fits into scripts and monitoring workflows."}, {"n": 8, "name": "OnionLand", "best": "Multi-network research", "filtered": "Partial", "onion": "3bbad7fauom4d6sgppalyqddsqbf5u5p56b5k5uk2zxsy3d6ey2jobad.onion", "desc": "Searches Tor, I2P and the clearnet together, with a modern interface and autocomplete. Useful for comparing how a topic appears across different networks."}, {"n": 9, "name": "Just Onion", "best": "Directory browsing", "filtered": "Partial", "onion": null, "desc": "A curated directory rather than a crawler: vetted, working links sorted into categories such as forums, marketplaces and services. Cleaner than raw crawler results, but a directory, not a search index."}, {"n": 10, "name": "Excavator", "best": "JavaScript-free security", "filtered": "Yes", "onion": null, "desc": "Designed to run without JavaScript, with safe-search filtering on by default and no user tracking. Aimed at security-conscious researchers who want less exposure to malicious scripts."}, {"n": 11, "name": "DeepSearch", "best": "Deep indexing", "filtered": "No", "onion": null, "desc": "Crawls continuously and keeps one of the deeper indexes, with a plain interface and regular updates. A fallback when the main engines return nothing."}, {"n": 12, "name": "The Hidden Wiki", "best": "Directory browsing, starting point", "filtered": "Partial", "onion": null, "desc": "Not a search engine \u2014 a long-running directory of onion links by category. Treat every link as potentially hostile: many mirrors are fakes, scams or phishing pages, and links go stale quickly. Verify everything before use."}];
+var SERVICES = [{"name": "DEF CON", "onion": "m6rqq6kocsyugo2laitup5nn32bwm3lh677chuodjfmggczoafzwfcad.onion", "desc": "Archives of conferences", "category": "Archive"}, {"name": "InfoCon", "onion": "w27irt6ldaydjoacyovepuzlethuoypazhhbot6tljuywy52emetn7qd.onion", "desc": "Hacking and Security Conference Archives", "category": "Archive"}, {"name": "AnarSec", "onion": "uwb25d43nnzerbozmtviwn7unn7ku226tpsjyhy5n4st5cf3d4mtflqd.onion", "desc": "Tech Guides for Anarchists", "category": "Articles"}, {"name": "Dig Deeper", "onion": "us63bgjkxwpyrpvsqom6kw3jcy2yujbplkhtzt64yykt42ne2ms7p4yd.onion", "desc": "Software, society, and privacy analysis blog", "category": "Articles"}, {"name": "Freak Spot", "onion": "63xpbju6u6kzge3k5mobwivob2seui4ka26l2iboraw5lxz262brgjad.onion", "desc": "Better with free software", "category": "Articles"}, {"name": "No Trace Project", "onion": "i4pd4zpyhrojnyx5l3d2siauy4almteocqow4bp2lqxyocrfy6prycad.onion", "desc": "Anti-surveillance tools and guides for activists", "category": "Articles"}, {"name": "Online Spyware Watchdog", "onion": "spywareitdaiuyfo2sqb5vsg7mek5cjabdr73luhnda57t2hyuzg7yyd.onion", "desc": "Spyware classification and awareness resource", "category": "Articles"}, {"name": "0ut3r Space", "onion": "reycdxyc24gf7jrnwutzdn3smmweizedy7uojsa7ols6sflwu25ijoyd.onion", "desc": "News, articles, tutorials about IT", "category": "Articles"}, {"name": "PatchySICP", "onion": "sicp22p3jmr4yvlkqw3daf45uh6h7yyej3x5jxtolwjlygxf75xgiqad.onion", "desc": "Personal technology blog", "category": "Articles"}, {"name": "Shadow Wiki", "onion": "abrx6wcpzkfpwxb5eb2wsra2wnkrv2macdtkpnrepswodz5jxd4schyd.onion", "desc": "Privacy, security, and decentralization wiki", "category": "Articles"}, {"name": "Bible4u", "onion": "bible4u2lvhacg4b3to2e2veqpwmrc2c3tjf2wuuqiz332vlwmr4xbad.onion", "desc": "Uncensored Bible for Darknet", "category": "Bible"}, {"name": "Longevity World Cup", "onion": "lwc7tszawiykmkjoq4u2yxramezkwbdys2wxr2fmf6sdr6ug5t36ckqd.onion", "desc": "Leaderboard and competition platform for longevity athletes", "category": "Biohacking"}, {"name": "icum.to", "onion": "ashley6njwcozxrs6hknlwr73dwmgmnbb4cz6ckdljuwoek7q27equqd.onion", "desc": "Ashley's personal blog", "category": "Blog"}, {"name": "Darknet Lantern", "onion": "hb6dzgsmzmu3dmiflhvhe5yreknxtjvvatodgsmunxqgdhyqcro7ztid.onion", "desc": "Comprehensive darknet directory", "category": "Directories"}, {"name": "Proton Mail", "onion": "protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion", "desc": "Encrypted email, reachable where Proton's regular site is blocked or watched", "category": "Email"}, {"name": "Riseup", "onion": "vww6ybal4bd7szmgncyruucpgfkqahzddi37ktceo3ah7ngmcopnpyyd.onion", "desc": "Privacy-focused email, lists and services for activists \u2014 invite-only / application; mail is at 5gdvpfoh6kb2iqbizb37lzk2ddzrwa47m6rpdueg2m656fovmbhoptqd.onion", "category": "Email"}, {"name": "CryptBB", "onion": "cryptbbtg65gibadeeo2awe3j7s6evg7eklserehqr4w4e2bis5tebid.onion", "desc": "Secure anonymous discussion forum", "category": "Forums"}, {"name": "DEF CON", "onion": "ezdhgsy2aw7zg54z6dqsutrduhl22moami5zv2zt6urr6vub7gs6wfad.onion", "desc": "Hacker and security research community", "category": "Forums"}, {"name": "Galaxy4", "onion": "galaxy4ogmifzf2wwdkbedqeps7pzxa53bkluyszq6sqng4u5g5nixid.onion", "desc": "Darkweb community forums", "category": "Forums"}, {"name": "Hack Liberty", "onion": "yw7nc56v4nsudvwewhmhhwltxpncedfuc43qbubj4nmwhdhwtiu4o6yd.onion", "desc": "Anti-tyranny encryption advocacy forum", "category": "Forums"}, {"name": "RedLib", "onion": "spjmllawtheisznfs7uryhxumin26ssv2draj7oope3ok3wuhy43eoyd.onion", "desc": "Private Reddit front-end", "category": "Forums"}, {"name": "The CIA", "onion": "ciadotgov4sjwlzihbbgxnqg3xiyrg7so2r2o3lt5wz5ypk4sxyjstad.onion", "desc": "The CIA's own onion mirror of cia.gov \u2014 World Factbook, reporting information, job applications", "category": "Government"}, {"name": "Black Hat Chat", "onion": "blkhatjxlrvc5aevqzz5t6kxldayog6jlx5h7glnu44euzongl4fh5ad.onion", "desc": "Anonymous chat", "category": "Messaging"}, {"name": "BBC News", "onion": "www.bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion", "desc": "International news site, including World Service language editions \u2014 the BBC's Tor mirror, announced 23 Oct 2019", "category": "News"}, {"name": "ProPublica", "onion": "p53lf57qovyuvwsc6xnrppyply3vtqm7l6pcobkmyqsiofyeznfu5uqd.onion", "desc": "US investigative newsroom, including its interactive databases", "category": "News"}, {"name": "owledge", "onion": "owlzyj4to3l5daq6edgsgp5z4lh4tzlnms4z6jv6xdtkily77j4b3byd.onion", "desc": "Comprehensive Tor network guide", "category": "Privacy"}, {"name": "PrivacyDev", "onion": "g4c3eya4clenolymqbpgwz3q3tawoxw56yhzk4vugqrl6dtu3ejvhjid.onion", "desc": "Personal privacy technology blog", "category": "Privacy"}, {"name": "Privacy Guides", "onion": "xoe4vn5uwdztif6goazfbmogh6wh5jc4up35bqdflu6bkdc5cas5vjqd.onion", "desc": "Non-profit digital privacy advocacy", "category": "Privacy"}, {"name": "Qubes OS", "onion": "www.qubesosfasa4zl44o4tws22di6kepyzfeqv3tg4e3ztknltfxqrymdad.onion", "desc": "A reasonably secure operating system", "category": "Privacy"}, {"name": "The OPSEC Bible", "onion": "opbible7nans45sg33cbyeiwqmlp5fu7lklu6jd6f3mivrjeqadco5yd.onion", "desc": "Operational security guide", "category": "Privacy"}, {"name": "SecureDrop", "onion": "he5dybnt7sr6cm32xt77pazmtm65flqy6irivtflruqfc5ep7eiodiad.onion", "desc": "An open source whistleblower submission system", "category": "Privacy"}, {"name": "Tor Project", "onion": "2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion", "desc": "The Tor Project's own website, downloads, and documentation", "category": "Privacy"}, {"name": "Tor Metrics", "onion": "hctxrvjzfpvmzh2jllqhgvvkoepxb4kfzdjm6h7egcwlumggtktiftid.onion", "desc": "Tor Project's public statistics on the Tor network \u2014 users, relays, performance", "category": "Privacy"}, {"name": "4get", "onion": "4getwebfrq5zr4sxugk6htxvawqehxtdgjrbcn2oslllcol2vepa23yd.onion", "desc": "Privacy-focused metasearch engine", "category": "Search Engines"}, {"name": "Ahmia", "onion": "juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion", "desc": "Tor hidden services search engine", "category": "Search Engines"}, {"name": "DuckDuckGo", "onion": "duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion", "desc": "Privacy-focused search engine", "category": "Search Engines"}, {"name": "Onion Search Engine", "onion": "37djtvjcpiprohcrlyvlhfil45kdlfizsyvilqskgvdrafn5mocz4cid.onion", "desc": "Search the Tor network & dark web", "category": "Search Engines"}, {"name": "SearchXNG", "onion": "searx3aolosaf3urwnhpynlhuokqsgz47si4pzz5hvb7uuzyjncl2tid.onion", "desc": "Privacy metasearch aggregator", "category": "Search Engines"}, {"name": "WannaTOR", "onion": "wannaacuvurzcpkdzvj2pazulvbijfwxi44zibsmlwd3iq6lzz2euwid.onion", "desc": "Privacy-focused search engine", "category": "Search Engines"}, {"name": "The New York Times \u2014 SecureDrop", "onion": "ej3kv4ebuugcmuwxctx5ic7zxh73rnxt42soi3tdneu2c2em55thufqd.onion", "desc": "Send tips / documents to New York Times reporters, anonymously. Short name: `nytimes.securedrop.tor.onion`", "category": "SecureDrop"}];
+var q = document.getElementById('q');
+var cat = document.getElementById('cat');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+function norm(s){return (s||'').toLowerCase();}
+function apply(){
+  var term = norm(q.value.trim());
+  var c = norm(cat.value);
+  var shownE = 0, shownS = 0;
+  document.querySelectorAll('.engine-card').forEach(function(el){
+    var hay = el.getAttribute('data-name')+' '+el.getAttribute('data-best')+' '+el.getAttribute('data-filtered')+' '+el.textContent.toLowerCase();
+    var ok = !term || hay.indexOf(term) !== -1;
+    el.style.display = ok ? '' : 'none'; if(ok) shownE++;
+  });
+  document.querySelectorAll('.service-card').forEach(function(el){
+    var hay = el.getAttribute('data-name')+' '+el.getAttribute('data-cat')+' '+el.getAttribute('data-desc');
+    var ok = (!term || hay.indexOf(term) !== -1) && (!c || el.getAttribute('data-cat') === c);
+    el.style.display = ok ? '' : 'none'; if(ok) shownS++;
+  });
+  countEl.textContent = 'Showing ' + shownE + ' of 12 engines and ' + shownS + ' of 40 services.';
+  emptyEl.style.display = (shownE + shownS === 0) ? 'block' : 'none';
+}
+document.addEventListener('click', function(e){
+  var btn = e.target && e.target.closest ? e.target.closest('.copy-btn') : null;
+  if(!btn) return;
+  var text = btn.getAttribute('data-copy') || '';
+  var done = function(){ btn.textContent = 'Copied'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500); };
+  try {
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, done); }
+    else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(err) {}
+      document.body.removeChild(ta); done();
+    }
+  } catch(err) { done(); }
+});
+q.addEventListener('input', apply);
+cat.addEventListener('change', apply);
+apply();
+</script>
+</body>
+</html>
